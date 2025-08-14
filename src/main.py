@@ -16,8 +16,8 @@ def main():
     try:
         args = parse_args()
         loader = DataLoader()
-        rooms = loader.load_json(args.rooms_file)
-        students = loader.load_json(args.students_file)
+        rooms = loader.load(args.rooms_file)
+        students = loader.load(args.students_file)
         combiner = DataCombiner()
         combined_data = combiner.combine(rooms, students)
         exporter = DataExporter()

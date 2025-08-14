@@ -1,12 +1,13 @@
 import json
 import xml.etree.ElementTree as ET
+from interfaces import Exporter
 
-class JsonExporter:
+class JsonExporter(Exporter):
     def export(self, data: list, filename: str) -> None:
         with open(filename, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=4)
 
-class XmlExporter:
+class XmlExporter(Exporter):
     def export(self, data: list, filename: str) -> None:
         root = ET.Element("rooms")
         for room in data:
